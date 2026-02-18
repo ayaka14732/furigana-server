@@ -1,0 +1,34 @@
+{
+  "name": "furigana-server",
+  "version": "1.0.0",
+  "description": "Simple HTTP server that returns furigana",
+  "main": "dist/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js"
+  },
+  "keywords": [
+    "kuroshiro",
+    "furigana",
+    "japanese",
+    "typescript",
+    "http-server"
+  ],
+  "author": "Ayaka Mikazuki",
+  "license": "MIT",
+  "packageManager": "pnpm@10.28.2",
+  "dependencies": {
+    "kuroshiro": "^1.2.0",
+    "kuroshiro-analyzer-kuromoji": "^1.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.3",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

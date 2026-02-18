@@ -1,8 +1,34 @@
-FROM node:14
-RUN useradd --create-home app
-USER app
-WORKDIR /home/app
-RUN npm install kuroshiro@1.1.2 kuroshiro-analyzer-kuromoji@1.1.0
-COPY server.js .
+# Build stage
+
+FROM node:25-trixie-slim AS builder
+
+WORKDIR /app
+
+RUN npm install -g pnpm
+
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
+
+COPY . .
+RUN pnpm build
+
+# Production stage
+
+FROM node:25-trixie-slim AS runner
+
+WORKDIR /app
+
+ENV NODE_ENV=production
+
+RUN npm install -g pnpm
+
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --prod --frozen-lockfile
+
+COPY --from=builder /app/dist ./dist
+
+USER node
+
 EXPOSE 8000
-CMD [ "node", "server.js" ]
+
+CMD ["node", "dist/server.js"]
